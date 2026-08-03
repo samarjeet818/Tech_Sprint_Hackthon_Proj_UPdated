@@ -1,0 +1,128 @@
+/* Flaticon icons used in MindfullTask_Pro.
+   Source catalog: https://www.flaticon.com/free-icons
+*/
+
+.fi-icon {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  flex-shrink: 0;
+  vertical-align: -0.16em;
+  background-color: currentColor;
+  -webkit-mask-image: var(--fi-icon);
+  mask-image: var(--fi-icon);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}
+
+.fi-icon-image {
+  background-color: transparent;
+  background-image: var(--fi-icon-image);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+.fi-brand-icon { width: 24px; height: 24px; }
+.fi-mobile-brand-icon { width: 18px; height: 18px; }
+.fi-nav-icon { width: 18px; height: 18px; }
+.fi-nav-icon-spaced { margin-right: 10px; }
+.fi-menu-icon { width: 20px; height: 20px; }
+.fi-badge-icon { width: 14px; height: 14px; }
+.fi-stat-icon { width: 16px; height: 16px; }
+.fi-feature-icon { width: 24px; height: 24px; }
+.fi-title-icon { width: 18px; height: 18px; }
+.fi-small-icon { width: 14px; height: 14px; }
+.fi-action-icon { width: 16px; height: 16px; }
+.fi-choice-icon { width: 16px; height: 16px; }
+.fi-rec-icon { width: 16px; height: 16px; margin-top: 2px; }
+.fi-toggle-icon { width: 18px; height: 18px; }
+.fi-auth-provider-icon { width: 18px; height: 18px; }
+
+.fi-icon-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.fi-icon-row-block {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.fi-icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.fi-icon-button-start {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.fi-rec-card {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-size: 12px;
+  color: #374151;
+  background: white;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid #f3f4f6;
+}
+
+.feature-icon-box {
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  margin-bottom: 16px;
+}
+
+.icon-leaf { --fi-icon: url("assets/flaticon/leaf.png"); }
+.icon-menu { --fi-icon: url("assets/flaticon/menu.png"); }
+.icon-dashboard { --fi-icon: url("assets/flaticon/dashboard.png"); }
+.icon-schedule { --fi-icon: url("assets/flaticon/schedule.png"); }
+.icon-task { --fi-icon: url("assets/flaticon/task.png"); }
+.icon-settings { --fi-icon: url("assets/flaticon/settings.png"); }
+.icon-logout { --fi-icon: url("assets/flaticon/logout.png"); }
+.icon-award { --fi-icon: url("assets/flaticon/award.png"); }
+.icon-student { --fi-icon: url("assets/flaticon/student.png"); }
+.icon-analytics { --fi-icon: url("assets/flaticon/analytics.png"); }
+.icon-robot { --fi-icon: url("assets/flaticon/robot.png"); }
+.icon-timer { --fi-icon: url("assets/flaticon/timer.png"); }
+.icon-sync { --fi-icon: url("assets/flaticon/sync.png"); }
+.icon-user { --fi-icon: url("assets/flaticon/user.png"); }
+.icon-warning { --fi-icon: url("assets/flaticon/warning.png"); }
+.icon-trash { --fi-icon: url("assets/flaticon/trash.png"); }
+.icon-eye { --fi-icon: url("assets/flaticon/eye.png"); }
+.icon-send { --fi-icon: url("assets/flaticon/send.png"); }
+.icon-plus { --fi-icon: url("assets/flaticon/plus.png"); }
+.icon-play { --fi-icon: url("assets/flaticon/play.png"); }
+.icon-replay { --fi-icon: url("assets/flaticon/replay.png"); }
+.icon-external { --fi-icon: url("assets/flaticon/external.png"); }
+.icon-star { --fi-icon: url("assets/flaticon/star.png"); }
+.icon-chat { --fi-icon: url("assets/flaticon/chat.png"); }
+.icon-brain { --fi-icon: url("assets/flaticon/brain.png"); }
+.icon-fog { --fi-icon: url("assets/flaticon/fog.png"); }
+.icon-battery { --fi-icon: url("assets/flaticon/battery.png"); }
+.icon-focus { --fi-icon: url("assets/flaticon/focus.png"); }
+.icon-rocket { --fi-icon: url("assets/flaticon/rocket.png"); }
+.icon-checkmark { --fi-icon: url("assets/flaticon/checkmark.png"); }
+.icon-capsule { --fi-icon: url("assets/flaticon/capsule.png"); }
+.icon-stomach { --fi-icon: url("assets/flaticon/stomach.png"); }
+.icon-energy { --fi-icon: url("assets/flaticon/energy.png"); }
+.icon-google { --fi-icon-image: url("assets/flaticon/google.png"); }

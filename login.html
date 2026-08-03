@@ -6,6 +6,7 @@
   <title>Login — MindfulTask</title>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="icons.css" />
   
   <style>
     /* --- PAGE SPECIFIC OVERRIDES --- */
@@ -77,7 +78,7 @@
       <div style="max-width: 400px; width: 100%; margin: 0 auto;">
         
         <a href="index.html" style="text-decoration:none; text-align: left; margin-bottom: 40px; display: flex; align-items: center; gap: 8px;">
-          <svg style="width:24px; color: var(--primary);" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2L2 7l10 5 10-5-10-5zm0 9l2.5-1.25L12 8.5l-2.5 1.25L12 11zm0 2.5l-5-2.5-5 2.5L12 22l10-8.5-5-2.5-5 2.5z"/></svg>
+          <span class="fi-icon icon-leaf fi-brand-icon" aria-hidden="true"></span>
           <span style="font-weight: 800; font-size: 18px; color: var(--primary);">MindfulTask</span>
         </a>
 
@@ -98,7 +99,9 @@
              <div class="input-wrapper password-wrapper">
               <input id="password" type="password" class="auth-input" placeholder="Enter your password" required 
                      style="padding-left: 16px; background: #F9FAFB; border: 1px solid #E5E7EB;" />
-              <button type="button" id="togglePw" class="toggle-pw" style="opacity: 0.5;">👁️</button>
+              <button type="button" id="togglePw" class="toggle-pw fi-icon-button" style="opacity: 0.5;" aria-label="Toggle password visibility">
+                <span class="fi-icon icon-eye fi-toggle-icon" aria-hidden="true"></span>
+              </button>
             </div>
           </div>
 
@@ -113,8 +116,8 @@
         </form>
 
         <div style="margin: 24px 0;">
-            <button class="btn-google" type="button" onclick="alert('Hackathon Demo: Please use Email/Password!')">
-                <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" width="18" alt="G">
+          <button id="googleLoginBtn" class="btn-google" type="button">
+                <span class="fi-icon fi-icon-image icon-google fi-auth-provider-icon" aria-hidden="true"></span>
                 Sign In with Google
             </button>
         </div>
@@ -129,11 +132,8 @@
   </div>
 
   <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-app.js";
-    import { getAuth, signInWithEmailAndPassword, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-auth.js";
-    const firebaseConfig = { apiKey: "AIzaSyD0AHeTUbLESSjm92F8q05Q_umydANhQEc", authDomain: "fist-85a00.firebaseapp.com", projectId: "fist-85a00", storageBucket: "fist-85a00.firebasestorage.app", messagingSenderId: "134450153526", appId: "1:134450153526:web:9be67e0ea015680e72f097", measurementId: "G-P9CMZKDS9Q" };
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
+    import { auth, googleProvider, saveUserProfile } from "./firebase.js";
+    import { signInWithEmailAndPassword, signInWithPopup, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-auth.js";
 
     onAuthStateChanged(auth, user => { if(user) window.location.href = 'mindfultask_pro.html'; });
 
@@ -158,13 +158,31 @@
       btn.textContent = 'Signing in...'; btn.style.opacity = '0.7';
 
       try {
-        await signInWithEmailAndPassword(auth, email, pw);
+        const userCred = await signInWithEmailAndPassword(auth, email, pw);
+        await saveUserProfile(userCred.user);
         status.textContent = 'Success! Redirecting...';
         status.className = 'status-msg status-success'; status.style.display = 'block';
       } catch (err) {
         status.textContent = "Invalid email or password.";
         status.className = 'status-msg status-error'; status.style.display = 'block';
         btn.textContent = 'Sign In'; btn.style.opacity = '1';
+      }
+    });
+
+    document.getElementById('googleLoginBtn').addEventListener('click', async () => {
+      const status = document.getElementById('status');
+      const btn = document.getElementById('googleLoginBtn');
+      btn.disabled = true;
+      try {
+        const userCred = await signInWithPopup(auth, googleProvider);
+        await saveUserProfile(userCred.user);
+        status.textContent = 'Google sign-in successful. Redirecting...';
+        status.className = 'status-msg status-success'; status.style.display = 'block';
+        window.location.href = 'mindfultask_pro.html';
+      } catch (error) {
+        status.textContent = error?.message || 'Google sign-in failed.';
+        status.className = 'status-msg status-error'; status.style.display = 'block';
+        btn.disabled = false;
       }
     });
   </script>

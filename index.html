@@ -6,6 +6,7 @@
   <title>MindfulTask — Wellness & Productivity</title>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="icons.css">
   
   <style>
     /* --- ANIMATIONS --- */
@@ -26,11 +27,12 @@
 
     /* --- LAYOUT HELPERS --- */
     .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
-    .site-header { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,0.6); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(0,0,0,0.06); }
+    .site-header { position: sticky; top: 0; z-index: 10; background: transparent; }
     .header-inner { display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:64px; }
     .brand { display:flex; align-items:center; gap:10px; }
     .logo { font-weight: 800; font-size: 18px; }
     .nav { display:flex; align-items:center; gap: 16px; }
+    .header-inner { background: rgba(255,255,255,0.88); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.75); box-shadow: 0 8px 24px rgba(27, 67, 50, 0.06); }
     .nav-link { color: var(--text-main); text-decoration:none; font-weight:600; opacity:.8; }
     .nav-cta { background: var(--primary); color: #fff; border:none; padding:10px 16px; border-radius:12px; font-weight:800; cursor:pointer; }
 
@@ -112,7 +114,7 @@
     <header class="site-header">
       <div class="header-inner container">
         <div class="brand">
-          <svg class="icon" style="color:var(--primary); width:24px;" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2L2 7l10 5 10-5-10-5zm0 9l2.5-1.25L12 8.5l-2.5 1.25L12 11zm0 2.5l-5-2.5-5 2.5L12 22l10-8.5-5-2.5-5 2.5z"/></svg>
+          <span class="fi-icon icon-leaf fi-brand-icon" aria-hidden="true"></span>
           <div class="logo">MindfulTask</div>
         </div>
         <nav class="nav">
@@ -125,7 +127,10 @@
 
     <main class="container">
       <section class="hero-content">
-        <div class="hero-badge">✨ Voted #1 Student Wellness Tool</div>
+        <div class="hero-badge fi-icon-row">
+          <span class="fi-icon icon-award fi-badge-icon" aria-hidden="true"></span>
+          <span>Voted #1 Student Wellness Tool</span>
+        </div>
         
         <h1 class="hero-title">Stop Overworking.<br>Start Flowing.</h1>
         <p class="hero-subtitle">The only to-do list that knows when you're stressed. Use AI to balance your deadlines with your mental health.</p>
@@ -136,9 +141,9 @@
         </div>
 
         <div class="stats-strip">
-          <div class="stats-item"><span>🌿</span> 5,000+ Tasks Completed</div>
-          <div class="stats-item"><span>🎓</span> Used by Rungta Students</div>
-          <div class="stats-item"><span>⚡</span> 98% Stress Reduction</div>
+          <div class="stats-item"><span class="fi-icon icon-task fi-stat-icon" aria-hidden="true"></span> 5,000+ Tasks Completed</div>
+          <div class="stats-item"><span class="fi-icon icon-student fi-stat-icon" aria-hidden="true"></span> Used by Rungta Students</div>
+          <div class="stats-item"><span class="fi-icon icon-energy fi-stat-icon" aria-hidden="true"></span> 98% Stress Reduction</div>
         </div>
 
         <div class="mockup-container">
@@ -166,19 +171,25 @@
 
     <div class="features-container">
       <div class="feature-card">
-        <div class="feature-icon-box" style="background:#D8F3DC; color:var(--primary); width:50px; height:50px; display:flex; align-items:center; justify-content:center; border-radius:12px; margin-bottom:16px;">⚡</div>
+        <div class="feature-icon-box" style="background:#D8F3DC; color:var(--primary);">
+          <span class="fi-icon icon-analytics fi-feature-icon" aria-hidden="true"></span>
+        </div>
         <h3>Smart Prioritization</h3>
         <p style="color:#6B7280; margin-top:8px;">We rank tasks by energy impact so you always pick the right next thing.</p>
       </div>
 
       <div class="feature-card">
-        <div class="feature-icon-box" style="background:#FFE5D9; color:var(--accent); width:50px; height:50px; display:flex; align-items:center; justify-content:center; border-radius:12px; margin-bottom:16px;">🤖</div>
+        <div class="feature-icon-box" style="background:#FFE5D9; color:var(--accent);">
+          <span class="fi-icon icon-robot fi-feature-icon" aria-hidden="true"></span>
+        </div>
         <h3>AI Wellness Coach</h3>
         <p style="color:#6B7280; margin-top:8px;">A friendly chatbot that monitors your mood and reschedules tasks if you're stressed.</p>
       </div>
 
       <div class="feature-card">
-        <div class="feature-icon-box" style="background:#E0E7FF; color:#4338CA; width:50px; height:50px; display:flex; align-items:center; justify-content:center; border-radius:12px; margin-bottom:16px;">⏳</div>
+        <div class="feature-icon-box" style="background:#E0E7FF; color:#4338CA;">
+          <span class="fi-icon icon-timer fi-feature-icon" aria-hidden="true"></span>
+        </div>
         <h3>Focus Flow</h3>
         <p style="color:#6B7280; margin-top:8px;">Built-in timers that remind you to take breaks before fatigue sets in.</p>
       </div>

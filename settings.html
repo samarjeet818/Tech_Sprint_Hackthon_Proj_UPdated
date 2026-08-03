@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>MindfulTask Pro — Settings</title>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  
+  <link rel="stylesheet" href="icons.css">
+
   <style>
     :root {
       --primary: #047857;
@@ -57,24 +58,32 @@
 </head>
 <body>
   <div class="mobile-header">
-    <div style="font-weight: 800; color: var(--primary); font-size: 18px;">🍃 MindfulTask</div>
-    <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+    <div class="fi-icon-row-block" style="font-weight: 800; color: var(--primary); font-size: 18px;">
+      <span class="fi-icon icon-leaf fi-mobile-brand-icon" aria-hidden="true"></span>
+      <span>MindfulTask</span>
+    </div>
+    <button class="menu-btn fi-icon-button" onclick="toggleSidebar()" aria-label="Open navigation">
+      <span class="fi-icon icon-menu fi-menu-icon" aria-hidden="true"></span>
+    </button>
   </div>
   <div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
 
   <div class="app-layout">
     <aside class="sidebar" id="sidebar">
-      <div class="logo">🍃 MindfulTask</div>
-      <a href="mindfultask_pro.html" class="nav-item">📊 Dashboard</a>
-      <a href="calendar.html" class="nav-item">📅 Schedule</a>
-      <a href="tasks.html" class="nav-item">✅ My Tasks</a>
-      <a href="#" class="nav-item active">⚙️ Settings</a>
+      <div class="logo"><span class="fi-icon icon-leaf fi-brand-icon" aria-hidden="true"></span>MindfulTask</div>
+      <a href="mindfultask_pro.html" class="nav-item"><span class="fi-icon icon-dashboard fi-nav-icon fi-nav-icon-spaced" aria-hidden="true"></span>Dashboard</a>
+      <a href="calendar.html" class="nav-item"><span class="fi-icon icon-schedule fi-nav-icon fi-nav-icon-spaced" aria-hidden="true"></span>Schedule</a>
+      <a href="tasks.html" class="nav-item"><span class="fi-icon icon-task fi-nav-icon fi-nav-icon-spaced" aria-hidden="true"></span>My Tasks</a>
+      <a href="#" class="nav-item active"><span class="fi-icon icon-settings fi-nav-icon fi-nav-icon-spaced" aria-hidden="true"></span>Settings</a>
     </aside>
 
     <main class="main-content">
       <h1>Settings</h1>
       <div class="settings-section">
-        <h2>👤 Profile</h2>
+        <h2 style="display:flex; align-items:center; gap:8px;">
+          <span class="fi-icon icon-user fi-title-icon" aria-hidden="true"></span>
+          <span>Profile</span>
+        </h2>
         <div class="form-group">
           <label>Display Name</label>
           <input type="text" id="userNameInput" placeholder="Enter your name">
@@ -82,35 +91,73 @@
         <button class="btn-save" onclick="saveProfile()">Save Changes</button>
       </div>
       <div class="settings-section" style="border-color: #fca5a5;">
-        <h2 style="color: #991b1b; border-color: #fca5a5;">⚠️ Danger Zone</h2>
+        <h2 style="color: #991b1b; border-color: #fca5a5; display:flex; align-items:center; gap:8px;">
+          <span class="fi-icon icon-warning fi-title-icon" aria-hidden="true"></span>
+          <span>Danger Zone</span>
+        </h2>
         <p style="font-size: 13px; color: #64748b; margin-bottom: 20px;">
           This will permanently delete all your tasks and data.
         </p>
-        <button class="btn-danger" onclick="resetApp()">🗑️ Reset Everything</button>
+        <button class="btn-danger fi-icon-button-start" onclick="resetApp()">
+          <span class="fi-icon icon-trash fi-small-icon" aria-hidden="true"></span>
+          <span>Reset Everything</span>
+        </button>
       </div>
     </main>
   </div>
 
+<script type="module">
+  import { auth, saveUserProfile, deleteUserAccountData, loadAiState, saveAiState } from "./firebase.js";
+  import { onAuthStateChanged, signOut, updateProfile } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-auth.js";
+
+  window.currentUser = null;
+  window.aiState = null;
+
+  function recordAppAction(type, detail = {}) {
+    if (!window.currentUser) return;
+    if (!window.aiState) return;
+    window.aiState.appEvents = Array.isArray(window.aiState.appEvents) ? window.aiState.appEvents : [];
+    window.aiState.appEvents.push({ type, detail, at: Date.now() });
+    window.aiState.appEvents = window.aiState.appEvents.slice(-40);
+    saveAiState(window.currentUser.uid, window.aiState);
+  }
+
+  onAuthStateChanged(auth, async (user) => {
+    if (!user) {
+      window.location.replace('login.html');
+      return;
+    }
+    window.currentUser = user;
+    window.aiState = await loadAiState(user.uid);
+    const profile = await saveUserProfile(user);
+    const input = document.getElementById('userNameInput');
+    if (input) input.value = profile.displayName || user.displayName || '';
+  });
+
+  window.saveProfile = async function() {
+    const name = document.getElementById('userNameInput').value.trim();
+    if (!name || !window.currentUser) return;
+    await updateProfile(window.currentUser, { displayName: name });
+    await saveUserProfile(window.currentUser, { displayName: name });
+    recordAppAction('profile_updated', { displayName: name });
+    alert('Saved!');
+  };
+
+  window.resetApp = async function() {
+    if (!window.currentUser) return;
+    if (confirm('Are you sure? This will wipe all data.')) {
+      recordAppAction('account_reset', {});
+      await deleteUserAccountData(window.currentUser.uid);
+      await signOut(auth);
+      window.location.href = 'login.html';
+    }
+  };
+</script>
   <script>
     function toggleSidebar() {
       document.getElementById('sidebar').classList.toggle('open');
       document.getElementById('overlay').classList.toggle('active');
     }
-    function init() {
-      const savedName = localStorage.getItem('mt_username');
-      if (savedName) document.getElementById('userNameInput').value = savedName;
-    }
-    function saveProfile() {
-      const name = document.getElementById('userNameInput').value.trim();
-      if (name) { localStorage.setItem('mt_username', name); alert('Saved!'); }
-    }
-    function resetApp() {
-      if(confirm('Are you sure? This will wipe all data.')) {
-        localStorage.clear();
-        window.location.href = 'mindfultask_pro.html';
-      }
-    }
-    window.addEventListener('DOMContentLoaded', init);
   </script>
 </body>
 </html>

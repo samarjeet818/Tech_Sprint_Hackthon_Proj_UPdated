@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>MindfulTask Pro — Calendar</title>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  
+  <link rel="stylesheet" href="icons.css">
+
   <style>
     :root {
       --primary: #047857;
@@ -79,19 +80,24 @@
 <body>
 
   <div class="mobile-header">
-    <div style="font-weight: 800; color: var(--primary); font-size: 18px;">🍃 MindfulTask</div>
-    <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+    <div class="fi-icon-row-block" style="font-weight: 800; color: var(--primary); font-size: 18px;">
+      <span class="fi-icon icon-leaf fi-mobile-brand-icon" aria-hidden="true"></span>
+      <span>MindfulTask</span>
+    </div>
+    <button class="menu-btn fi-icon-button" onclick="toggleSidebar()" aria-label="Open navigation">
+      <span class="fi-icon icon-menu fi-menu-icon" aria-hidden="true"></span>
+    </button>
   </div>
   <div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
 
   <div class="app-layout">
     
     <aside class="sidebar" id="sidebar">
-      <div class="logo">🍃 MindfulTask</div>
-      <a href="mindfultask_pro.html" class="nav-item">📊 Dashboard</a>
-      <a href="#" class="nav-item active">📅 Schedule</a>
-      <a href="tasks.html" class="nav-item">✅ My Tasks</a>
-      <a href="settings.html" class="nav-item">⚙️ Settings</a>
+      <div class="logo"><span class="fi-icon icon-leaf fi-brand-icon" aria-hidden="true"></span>MindfulTask</div>
+      <a href="mindfultask_pro.html" class="nav-item"><span class="fi-icon icon-dashboard fi-nav-icon fi-nav-icon-spaced" aria-hidden="true"></span>Dashboard</a>
+      <a href="#" class="nav-item active"><span class="fi-icon icon-schedule fi-nav-icon fi-nav-icon-spaced" aria-hidden="true"></span>Schedule</a>
+      <a href="tasks.html" class="nav-item"><span class="fi-icon icon-task fi-nav-icon fi-nav-icon-spaced" aria-hidden="true"></span>My Tasks</a>
+      <a href="settings.html" class="nav-item"><span class="fi-icon icon-settings fi-nav-icon fi-nav-icon-spaced" aria-hidden="true"></span>Settings</a>
     </aside>
 
     <main class="main-content">
@@ -100,7 +106,10 @@
           <div class="month-title" id="monthDisplay">December 2025</div>
           <div style="color: #64748b; font-size: 14px;">Synchronized Schedule</div>
         </div>
-        <button class="btn-primary" onclick="alert('Syncing...')">🔄 Sync</button>
+        <button class="btn-primary fi-icon-button-start" onclick="alert('Syncing...')">
+          <span class="fi-icon icon-sync fi-small-icon" aria-hidden="true"></span>
+          <span>Sync</span>
+        </button>
       </div>
 
       <div class="calendar-wrapper">
@@ -126,8 +135,8 @@
       document.getElementById('monthDisplay').innerText = date.toLocaleString('default', { month: 'long', year: 'numeric' });
       const today = date.getDate();
 
-      let tasks = [];
-      try { tasks = JSON.parse(localStorage.getItem('mt_tasks') || '[]'); } catch(e) {}
+      const tasks = Array.isArray(window.calendarTasks) ? window.calendarTasks : [];
+      const todayKey = date.toISOString().slice(0, 10);
 
       for (let i = 1; i <= 35; i++) {
         let dayNum = i <= 30 ? i : ''; 
@@ -138,7 +147,8 @@
           cellHtml += `<div class="day-number">${dayNum}</div>`;
           if (isToday) {
             tasks.forEach(t => {
-                if(!t.completed) cellHtml += `<div class="task-chip">${t.text}</div>`;
+                const taskDate = t.date ? String(t.date).slice(0, 10) : (t.createdAt && t.createdAt.seconds ? new Date(t.createdAt.seconds * 1000).toISOString().slice(0, 10) : todayKey);
+                if(!t.completed && taskDate === todayKey) cellHtml += `<div class="task-chip">${t.text}</div>`;
             });
           }
         }
@@ -147,6 +157,32 @@
       }
     }
     window.addEventListener('DOMContentLoaded', loadCalendar);
+  </script>
+
+  <script type="module">
+    import { auth, saveUserProfile, listenToTasks } from "./firebase.js";
+    import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-auth.js";
+
+    window.currentUserId = '';
+    let unsubscribeTasks = null;
+
+    onAuthStateChanged(auth, async (user) => {
+      if (!user) {
+        window.location.replace('login.html');
+        return;
+      }
+      window.currentUserId = user.uid;
+      await saveUserProfile(user);
+      if (unsubscribeTasks) unsubscribeTasks();
+      unsubscribeTasks = listenToTasks(user.uid, (tasks) => {
+        window.calendarTasks = tasks;
+        loadCalendar();
+      });
+    });
+
+    window.addEventListener('beforeunload', () => {
+      if (unsubscribeTasks) unsubscribeTasks();
+    });
   </script>
 </body>
 </html>

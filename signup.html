@@ -6,6 +6,7 @@
   <title>Sign Up — MindfulTask</title>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="icons.css" />
   
   <style>
     /* --- PAGE SPECIFIC OVERRIDES --- */
@@ -69,7 +70,7 @@
       <div style="max-width: 400px; width: 100%; margin: 0 auto;">
         
         <a href="index.html" style="text-decoration:none; text-align: left; margin-bottom: 30px; display: flex; align-items: center; gap: 8px;">
-          <svg style="width:24px; color: var(--primary);" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2L2 7l10 5 10-5-10-5zm0 9l2.5-1.25L12 8.5l-2.5 1.25L12 11zm0 2.5l-5-2.5-5 2.5L12 22l10-8.5-5-2.5-5 2.5z"/></svg>
+          <span class="fi-icon icon-leaf fi-brand-icon" aria-hidden="true"></span>
           <span style="font-weight: 800; font-size: 18px; color: var(--primary);">MindfulTask</span>
         </a>
 
@@ -101,8 +102,8 @@
         </form>
 
         <div style="margin: 24px 0;">
-           <button class="btn-google" type="button" onclick="alert('Hackathon Demo: Use Email/Password!')">
-                <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" width="18" alt="G">
+           <button id="googleSignupBtn" class="btn-google" type="button">
+                <span class="fi-icon fi-icon-image icon-google fi-auth-provider-icon" aria-hidden="true"></span>
                 Sign up with Google
             </button>
         </div>
@@ -117,12 +118,8 @@
   </div>
 
   <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-app.js";
-    import { getAuth, createUserWithEmailAndPassword, updateProfile } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-auth.js";
-
-    const firebaseConfig = { apiKey: "AIzaSyD0AHeTUbLESSjm92F8q05Q_umydANhQEc", authDomain: "fist-85a00.firebaseapp.com", projectId: "fist-85a00", storageBucket: "fist-85a00.firebasestorage.app", messagingSenderId: "134450153526", appId: "1:134450153526:web:9be67e0ea015680e72f097", measurementId: "G-P9CMZKDS9Q" };
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
+    import { auth, googleProvider, saveUserProfile } from "./firebase.js";
+    import { createUserWithEmailAndPassword, updateProfile, signInWithPopup } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-auth.js";
 
     const form = document.getElementById('signupForm');
     const btn = document.getElementById('submitBtn');
@@ -142,6 +139,7 @@
       try {
         const userCred = await createUserWithEmailAndPassword(auth, email, pw);
         await updateProfile(userCred.user, { displayName: name });
+        await saveUserProfile(userCred.user, { displayName: name });
         showStatus('Account created! Redirecting...', 'success');
         setTimeout(() => window.location.href = 'mindfultask_pro.html', 1000);
       } catch (err) {
@@ -149,6 +147,23 @@
         if(msg.includes('email-already-in-use')) msg = "That email is already registered.";
         showStatus(msg, 'error');
         btn.textContent = 'Create Account'; btn.style.opacity = '1';
+      }
+    });
+
+    document.getElementById('googleSignupBtn').addEventListener('click', async () => {
+      const status = document.getElementById('status');
+      const button = document.getElementById('googleSignupBtn');
+      button.disabled = true;
+      try {
+        const userCred = await signInWithPopup(auth, googleProvider);
+        await saveUserProfile(userCred.user);
+        showStatus('Google account connected! Redirecting...', 'success');
+        window.location.href = 'mindfultask_pro.html';
+      } catch (error) {
+        status.textContent = error?.message || 'Google sign-up failed.';
+        status.className = 'status-msg status-error';
+        status.style.display = 'block';
+        button.disabled = false;
       }
     });
 
